@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">India-first opportunity tracker</p>
+        <h1>A student portal for internships, scholarships, fellowships, and research programs.</h1>
+        <p class="hero-copy">
+            Curated for school and college students, with government portals first, institute programs next,
+            and application links plus PDF references in one place.
+        </p>
+    </div>
+    <div class="hero-panel">
+        <div><strong>{{ stats.total }}</strong><span>Total opportunities</span></div>
+        <div><strong>{{ stats.government }}</strong><span>Govt. or public-sector sources</span></div>
+        <div><strong>{{ stats.with_pdf }}</strong><span>Entries with PDF support</span></div>
+        <div><strong>{{ stats.open }}</strong><span>Marked open now</span></div>
+    </div>
+</section>
+
+{% include "partials_app_banner.html" %}
+
+{% if featured %}
+<section class="featured-grid">
+    {% for item in featured %}
+    <article class="feature-card">
+        <p class="meta">{{ item.opportunity_type }} · {{ item.organization }}</p>
+        <h2><a href="{{ url_for('main.opportunity_detail', slug=item.slug) }}">{{ item.title }}</a></h2>
+        <p>{{ item.summary }}</p>
+        <div class="tag-row">
+            {% for tag in item.tags %}
+            <span>{{ tag }}</span>
+            {% endfor %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endif %}
+
+<section class="filter-bar">
+    <form method="get" class="filters">
+        <input type="search" name="q" placeholder="Search title, org, keyword" value="{{ selected.q }}">
+        <select name="field">
+            <option value="">All fields</option>
+            {% for field in filters.fields %}
+            <option value="{{ field }}" {% if selected.field == field %}selected{% endif %}>{{ field }}</option>
+            {% endfor %}
+        </select>
+        <select name="type">
+            <option value="">All types</option>
+            {% for item_type in filters.types %}
+            <option value="{{ item_type }}" {% if selected.type == item_type %}selected{% endif %}>{{ item_type }}</option>
+            {% endfor %}
+        </select>
+        <select name="status">
+            <option value="">Any status</option>
+            {% for status in filters.statuses %}
+            <option value="{{ status }}" {% if selected.status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+</section>
+
+<section class="card-grid">
+    {% for item in opportunities %}
+    <article class="opportunity-card">
+        <div class="card-topline">
+            <span>{{ item.field }}</span>
+            <span class="status">{{ item.status }}</span>
+        </div>
+        <h3><a href="{{ url_for('main.opportunity_detail', slug=item.slug) }}">{{ item.title }}</a></h3>
+        <p>{{ item.summary }}</p>
+        <dl class="detail-list">
+            <div><dt>Org</dt><dd>{{ item.organization }}</dd></div>
+            <div><dt>Level</dt><dd>{{ item.level }}</dd></div>
+            <div><dt>Dates</dt><dd>{{ item.application_start or "Seasonal" }}{% if item.application_end %} to {{ item.application_end }}{% endif %}</dd></div>
+            <div><dt>Source</dt><dd>{{ item.source_name or item.host }}</dd></div>
+        </dl>
+        <div class="tag-row">
+            {% for tag in item.tags %}
+            <span>{{ tag }}</span>
+            {% endfor %}
+        </div>
+    </article>
+    {% else %}
+    <p>No opportunities matched the current filter.</p>
+    {% endfor %}
+</section>
+{% endblock %}

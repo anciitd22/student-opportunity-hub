@@ -1,0 +1,38 @@
+[
+  {
+    "name": "NITI Aayog",
+    "base_url": "https://www.niti.gov.in/internship"
+  },
+  {
+    "name": "Digital India Internship Portal",
+    "base_url": "https://intern.meity.gov.in/schedules"
+  },
+  {
+    "name": "ISRO Internship",
+    "base_url": "https://www.isro.gov.in/InternshipAndProjects.html"
+  },
+  {
+    "name": "CERN Summer",
+    "base_url": "https://careers.cern/summer"
+  },
+  {
+    "name": "MEA Internship",
+    "base_url": "https://internship.mea.gov.in/internship"
+  },
+  {
+    "name": "NICSI Internship",
+    "base_url": "https://nicsi.nic.in/nicsi/internship"
+  },
+  {
+    "name": "NPTEL Internship",
+    "base_url": "https://nptel.ac.in/internship"
+  },
+  {
+    "name": "IIRS External Student Internship",
+    "base_url": "https://www.iirs.gov.in/content/external-student-internship/"
+  },
+  {
+    "name": "NIT Rourkela Internship",
+    "base_url": "https://eapplication.nitrkl.ac.in/internship/"
+  }
+]

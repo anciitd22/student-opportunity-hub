@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head">
+    <p class="eyebrow">Source catalog</p>
+    <h1>Priority portals and institutions</h1>
+    <p class="hero-copy">These are the sites the project tracks first for Indian students, especially public-sector and research opportunities.</p>
+</section>
+
+<section class="card-grid">
+    {% for source in sources %}
+    <article class="opportunity-card">
+        <div class="card-topline">
+            <span>{{ source.category }}</span>
+            <span class="status">{{ "Priority" if source.is_priority else "Tracked" }}</span>
+        </div>
+        <h3>{{ source.name }}</h3>
+        <p>{{ source.notes }}</p>
+        <dl class="detail-list">
+            <div><dt>Tracked records</dt><dd>{{ source.opportunity_count }}</dd></div>
+            <div><dt>Last checked</dt><dd>{{ source.last_checked or "Manual seed" }}</dd></div>
+        </dl>
+        <a class="button-link subtle" href="{{ source.base_url }}" target="_blank" rel="noreferrer">Visit source</a>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

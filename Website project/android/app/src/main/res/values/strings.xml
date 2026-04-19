@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Student Opportunity Hub</string>
+    <string name="app_base_url">https://student-opportunity-hub.onrender.com</string>
+    <string name="load_error_title">Unable to load the website</string>
+    <string name="load_error_body">The mobile app needs the public website URL to be live. Update app_base_url after deployment if needed.</string>
+    <string name="retry">Retry</string>
+</resources>

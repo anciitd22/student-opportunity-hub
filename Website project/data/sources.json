@@ -1,0 +1,173 @@
+[
+  {
+    "key": "aicte",
+    "name": "AICTE National Internship Portal",
+    "category": "Government",
+    "base_url": "https://internship.aicte-india.org/",
+    "notes": "Large national internship portal backed by AICTE and widely useful for Indian students across disciplines.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "niti",
+    "name": "NITI Aayog Internship",
+    "category": "Government",
+    "base_url": "https://www.niti.gov.in/internship",
+    "notes": "Official policy internship page. Applications are typically open from the 1st to the 10th of each month.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "meity",
+    "name": "Digital India Internship Portal",
+    "category": "Government",
+    "base_url": "https://intern.meity.gov.in/",
+    "notes": "MeitY internship portal with annual schedule, eligibility, and selected-candidate lists.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "drdo",
+    "name": "DRDO Student Internship",
+    "category": "Government",
+    "base_url": "https://drdo.gov.in/drdo/scheme-internship-students",
+    "notes": "Central DRDO internship scheme plus lab-level vacancy notices, often attached as PDFs.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "isro",
+    "name": "ISRO Internship and Projects",
+    "category": "Government",
+    "base_url": "https://www.isro.gov.in/InternshipAndProjects.html",
+    "notes": "Department of Space internship and student project trainee guidance with centre-specific links.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "dst",
+    "name": "DST INSPIRE and Scholarships",
+    "category": "Government",
+    "base_url": "https://dst.gov.in/inspire-scheme-innovation-science-pursuit-inspired-research",
+    "notes": "DST science scholarships, research exposure, and INSPIRE pathways relevant for school and college students.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "ias",
+    "name": "Science Academies Fellowship Portal",
+    "category": "Research Institute",
+    "base_url": "https://webjapps.ias.ac.in/fellowship2026/",
+    "notes": "Summer Research Fellowship run by the three science academies for students and teachers in India.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "iiserb",
+    "name": "IISER Bhopal Internship Portal",
+    "category": "Research Institute",
+    "base_url": "https://www.iiserb.ac.in/doaa/internship",
+    "notes": "Example IISER summer internship listing, useful as part of the research-institute bucket.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  },
+  {
+    "key": "mitacs",
+    "name": "Mitacs Globalink",
+    "category": "International",
+    "base_url": "https://www.mitacs.ca/globalink",
+    "notes": "International undergraduate research internship in Canada with country-specific eligibility.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  },
+  {
+    "key": "cern",
+    "name": "CERN Summer Studentship",
+    "category": "International",
+    "base_url": "https://careers.cern/summer",
+    "notes": "Prestigious summer program for physics, computing, engineering, and maths students.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  },
+  {
+    "key": "utrip",
+    "name": "UTRIP",
+    "category": "International",
+    "base_url": "https://www.s.u-tokyo.ac.jp/en/utrip/",
+    "notes": "University of Tokyo summer research internship for natural science students.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  },
+  {
+    "key": "nus",
+    "name": "NUS SoC Summer Research Internship",
+    "category": "International",
+    "base_url": "https://www.comp.nus.edu.sg/programmes/pg/workshops/res-internship/",
+    "notes": "NUS computing-focused summer research internship with current eligibility and deadlines.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  },
+  {
+    "key": "mea",
+    "name": "MEA Internship Portal",
+    "category": "Government",
+    "base_url": "https://internship.mea.gov.in/internship",
+    "notes": "Ministry of External Affairs internship program with honorarium, travel support cap, and rolling term announcements.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "nicsi",
+    "name": "NICSI Internship Programme",
+    "category": "Government",
+    "base_url": "https://nicsi.nic.in/nicsi/internship",
+    "notes": "NICSI internship page with current scheme, domains, application form, and NOC formats.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "nptel",
+    "name": "NPTEL Internship",
+    "category": "Academic",
+    "base_url": "https://nptel.ac.in/internship",
+    "notes": "Internship pathway for eligible NPTEL toppers and Elite-Gold learners with IIT/IISc/IISER/IIIT mentors.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  },
+  {
+    "key": "iirs",
+    "name": "IIRS External Student Internship",
+    "category": "Government",
+    "base_url": "https://www.iirs.gov.in/content/external-student-internship/",
+    "notes": "ISRO-linked external internship page with a clear annual registration window and project trainee rules.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "nitr",
+    "name": "NIT Rourkela Summer Internship",
+    "category": "Institute",
+    "base_url": "https://eapplication.nitrkl.ac.in/internship/",
+    "notes": "NIT Rourkela annual summer internship across engineering, science, management, and architecture disciplines.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  },
+  {
+    "key": "nsp",
+    "name": "National Scholarship Portal",
+    "category": "Government",
+    "base_url": "https://scholarships.gov.in/",
+    "notes": "Central umbrella portal for scholarship discovery, application, processing, and disbursal.",
+    "last_checked": "2026-04-19",
+    "is_priority": true
+  },
+  {
+    "key": "moe_scholarships",
+    "name": "Ministry of Education Scholarships",
+    "category": "Government",
+    "base_url": "https://www.education.gov.in/en/scholarships",
+    "notes": "Official Ministry of Education announcements page for foreign-government and other scholarship notices.",
+    "last_checked": "2026-04-19",
+    "is_priority": false
+  }
+]

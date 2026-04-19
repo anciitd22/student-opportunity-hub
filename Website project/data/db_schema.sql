@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS sources (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    base_url TEXT NOT NULL,
+    notes TEXT,
+    last_checked TEXT,
+    is_priority INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS opportunities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    slug TEXT NOT NULL UNIQUE,
+    opportunity_type TEXT NOT NULL,
+    organization TEXT NOT NULL,
+    field TEXT NOT NULL,
+    level TEXT NOT NULL,
+    region TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    status TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    eligibility TEXT,
+    benefits TEXT,
+    application_start TEXT,
+    application_end TEXT,
+    duration TEXT,
+    stipend TEXT,
+    location TEXT,
+    source_id INTEGER,
+    source_url TEXT NOT NULL,
+    apply_url TEXT,
+    pdf_url TEXT,
+    pdf_title TEXT,
+    pdf_summary TEXT,
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    featured INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(source_id) REFERENCES sources(id)
+);

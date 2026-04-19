@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head">
+    <p class="eyebrow">Admin</p>
+    <h1>Manage opportunities</h1>
+    <p class="hero-copy">Use this dashboard to add new entries, edit dates, attach PDFs, and keep the listings fresh.</p>
+    <p><a class="button-link" href="{{ url_for('main.admin_create') }}">Add opportunity</a> <a class="button-link subtle" href="{{ url_for('main.admin_logout') }}">Log out</a></p>
+</section>
+
+<section class="card-grid">
+    {% for item in opportunities %}
+    <article class="opportunity-card">
+        <div class="card-topline">
+            <span>{{ item.source_name or "Manual" }}</span>
+            <span class="status">{{ item.status }}</span>
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+        <p><a class="button-link subtle" href="{{ url_for('main.admin_edit', item_id=item.id) }}">Edit</a></p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

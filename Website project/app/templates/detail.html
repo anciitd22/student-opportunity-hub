@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="detail-shell">
+    <div class="detail-main">
+        <p class="eyebrow">{{ item.opportunity_type }} · {{ item.organization }}</p>
+        <h1>{{ item.title }}</h1>
+        <p class="hero-copy">{{ item.summary }}</p>
+
+        <section class="detail-section">
+            <h2>Snapshot</h2>
+            <dl class="detail-grid">
+                <div><dt>Field</dt><dd>{{ item.field }}</dd></div>
+                <div><dt>Level</dt><dd>{{ item.level }}</dd></div>
+                <div><dt>Region</dt><dd>{{ item.region }}</dd></div>
+                <div><dt>Mode</dt><dd>{{ item.mode }}</dd></div>
+                <div><dt>Status</dt><dd>{{ item.status }}</dd></div>
+                <div><dt>Duration</dt><dd>{{ item.duration or "Not specified" }}</dd></div>
+                <div><dt>Stipend</dt><dd>{{ item.stipend or "Not specified" }}</dd></div>
+                <div><dt>Location</dt><dd>{{ item.location or "See source" }}</dd></div>
+                <div><dt>Application start</dt><dd>{{ item.application_start or "Seasonal" }}</dd></div>
+                <div><dt>Application end</dt><dd>{{ item.application_end or "Check source" }}</dd></div>
+            </dl>
+        </section>
+
+        <section class="detail-section">
+            <h2>Eligibility</h2>
+            <p>{{ item.eligibility or "Refer to the official page for current eligibility." }}</p>
+        </section>
+
+        <section class="detail-section">
+            <h2>Benefits</h2>
+            <p>{{ item.benefits or "Benefits vary by intake and source." }}</p>
+        </section>
+
+        {% if item.pdf_url or item.pdf_summary %}
+        <section class="detail-section">
+            <h2>PDF Support</h2>
+            {% if item.pdf_title %}<p><strong>{{ item.pdf_title }}</strong></p>{% endif %}
+            {% if item.pdf_summary %}<p>{{ item.pdf_summary }}</p>{% endif %}
+            {% if item.pdf_url %}<p><a class="button-link" href="{{ item.pdf_url }}" target="_blank" rel="noreferrer">Open PDF</a></p>{% endif %}
+        </section>
+        {% endif %}
+    </div>
+
+    <aside class="detail-sidebar">
+        <div class="sidebar-card">
+            <h3>Useful links</h3>
+            <a class="button-link" href="{{ item.source_url }}" target="_blank" rel="noreferrer">Official source</a>
+            {% if item.apply_url %}
+            <a class="button-link subtle" href="{{ item.apply_url }}" target="_blank" rel="noreferrer">Apply page</a>
+            {% endif %}
+        </div>
+        <div class="sidebar-card">
+            <h3>Keywords</h3>
+            <div class="tag-row">
+                {% for tag in item.tags %}
+                <span>{{ tag }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="sidebar-card">
+            <h3>Source notes</h3>
+            <p>{{ item.source_notes or "Curated from the official source listed above." }}</p>
+        </div>
+    </aside>
+</article>
+{% endblock %}

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: student-opportunity-hub
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python scripts/db_tools.py init && python scripts/seed_data.py
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        value: change-this-after-deploy
+      - key: SITE_NAME
+        value: Student Opportunity Hub

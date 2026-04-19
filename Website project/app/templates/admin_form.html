@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-shell">
+    <h1>{{ "Edit opportunity" if item else "Add opportunity" }}</h1>
+    <form method="post" class="admin-form two-col">
+        <label>Title<input type="text" name="title" value="{{ item.title if item else '' }}" required></label>
+        <label>Slug<input type="text" name="slug" value="{{ item.slug if item else '' }}" required></label>
+        <label>Type<input type="text" name="opportunity_type" value="{{ item.opportunity_type if item else '' }}" required></label>
+        <label>Organization<input type="text" name="organization" value="{{ item.organization if item else '' }}" required></label>
+        <label>Field<input type="text" name="field" value="{{ item.field if item else '' }}" required></label>
+        <label>Level<input type="text" name="level" value="{{ item.level if item else '' }}" required></label>
+        <label>Region<input type="text" name="region" value="{{ item.region if item else '' }}" required></label>
+        <label>Mode<input type="text" name="mode" value="{{ item.mode if item else '' }}" required></label>
+        <label>Status<input type="text" name="status" value="{{ item.status if item else '' }}" required></label>
+        <label>Duration<input type="text" name="duration" value="{{ item.duration if item else '' }}"></label>
+        <label>Stipend<input type="text" name="stipend" value="{{ item.stipend if item else '' }}"></label>
+        <label>Location<input type="text" name="location" value="{{ item.location if item else '' }}"></label>
+        <label>Application start<input type="text" name="application_start" value="{{ item.application_start if item else '' }}"></label>
+        <label>Application end<input type="text" name="application_end" value="{{ item.application_end if item else '' }}"></label>
+        <label>Source
+            <select name="source_id">
+                <option value="">None</option>
+                {% for source in sources %}
+                <option value="{{ source.id }}" {% if item and item.source_id == source.id %}selected{% endif %}>{{ source.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Source URL<input type="url" name="source_url" value="{{ item.source_url if item else '' }}" required></label>
+        <label>Apply URL<input type="url" name="apply_url" value="{{ item.apply_url if item else '' }}"></label>
+        <label>PDF URL<input type="url" name="pdf_url" value="{{ item.pdf_url if item else '' }}"></label>
+        <label>PDF title<input type="text" name="pdf_title" value="{{ item.pdf_title if item else '' }}"></label>
+        <label class="full">Tags<input type="text" name="tags" value="{{ item.tags|join(', ') if item else '' }}" placeholder="government, science, paid"></label>
+        <label class="full">Summary<textarea name="summary" rows="4" required>{{ item.summary if item else '' }}</textarea></label>
+        <label class="full">Eligibility<textarea name="eligibility" rows="4">{{ item.eligibility if item else '' }}</textarea></label>
+        <label class="full">Benefits<textarea name="benefits" rows="4">{{ item.benefits if item else '' }}</textarea></label>
+        <label class="full">PDF summary<textarea name="pdf_summary" rows="4">{{ item.pdf_summary if item else '' }}</textarea></label>
+        <label class="checkbox"><input type="checkbox" name="featured" {% if item and item.featured %}checked{% endif %}> Featured</label>
+        <div class="full"><button type="submit">Save opportunity</button></div>
+    </form>
+</section>
+{% endblock %}
